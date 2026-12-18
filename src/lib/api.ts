@@ -30,8 +30,8 @@ type ApiOptions = {
 };
 
 function buildUrl(path: string, query?: ApiOptions["query"]) {
-  const base =
-    typeof window === "undefined" ? `${process.env.API_URL}/api` : "/api";
+  const apiUrl = process.env.API_URL ?? "http://localhost:5000";
+  const base = typeof window === "undefined" ? `${apiUrl}/api` : "/api";
   const params = new URLSearchParams();
 
   if (query) {
