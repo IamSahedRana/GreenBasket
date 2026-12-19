@@ -9,10 +9,12 @@ import { cn } from "cn";
 
 type Props = {
   stock: number;
+  quantity?: number;
   className?: string;
 };
 
-export function AddToCartButton({ stock, className }: Props) {
+export function AddToCartButton({ stock, quantity = 1, className }: Props) {
+  void quantity;
   const { user } = useCurrentUser();
   const router = useRouter();
   const pathname = usePathname();
