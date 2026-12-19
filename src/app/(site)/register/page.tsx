@@ -58,6 +58,7 @@ export default function RegisterPage() {
       toast.error(message);
       return;
     }
+    await authClient.signOut();
     toast.success("Account created. Please log in.");
     router.push("/login");
   });
