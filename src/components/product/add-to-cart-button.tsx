@@ -35,7 +35,7 @@ export function AddToCartButton({ stock, className }: Props) {
       onClick={handleClick}
     >
       <ShoppingCart data-icon="inline-start" />
-      {outOfStock ? "Out of stock" : "Add to cart"}
+      {outOfStock ? "Out of stock" : "Add to Cart"}
     </Button>
   );
 }

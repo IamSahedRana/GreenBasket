@@ -52,7 +52,7 @@ export function ProductCard({ product }: Props) {
       <CardFooter className="flex-col gap-2 p-4 pt-0">
         <AddToCartButton stock={p.stock} />
         <Link href={`/products/${p._id}`} className="text-xs font-medium text-muted-foreground hover:text-primary">
-          View details
+          View Details
         </Link>
       </CardFooter>
     </Card>
