@@ -1,14 +1,6 @@
-export type ApiResponse<T> = {
-  success: boolean;
-  data: T;
-  message?: string;
-  meta?: {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-  };
-};
+import type { ApiResponse } from "@/types/api";
+
+export type { ApiResponse };
 
 export class ApiError extends Error {
   status: number;
