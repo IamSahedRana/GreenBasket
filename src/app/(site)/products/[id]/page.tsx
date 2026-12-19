@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { use, useEffect, useState } from "react";
 import Image from "next/image";
@@ -113,7 +113,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             <Link href={`/shop?store=${encodeURIComponent(product.store.slug)}`} className="hover:text-primary">
               {product.store.name}
             </Link>
-            {" · "}
+            {" Â· "}
             <Link href={`/shop?category=${encodeURIComponent(product.category.slug)}`} className="hover:text-primary">
               {product.category.name}
             </Link>
@@ -167,7 +167,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                 <Plus />
               </Button>
             </div>
-            <AddToCartButton stock={product.stock} quantity={qty} className="w-auto min-w-44" />
+            <AddToCartButton productId={product._id} stock={product.stock} quantity={qty} className="w-auto min-w-44" />
           </div>
 
           <div className="mt-6 rounded-xl border border-border bg-muted/40 p-4">
@@ -195,3 +195,4 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
     </div>
   );
 }
+

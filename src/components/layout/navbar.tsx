@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -6,6 +6,7 @@ import { useState } from "react";
 import { LayoutDashboard, Leaf, LogOut, Menu, Search, ShoppingCart, UserCircle } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { useCurrentUser } from "@/hooks/use-current-user";
+import { useCart } from "@/hooks/use-cart";
 import { roleHome, type Role } from "@/lib/roles";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -20,10 +21,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function Navbar() {
   const router = useRouter();
   const { user, isPending } = useCurrentUser();
+  const { itemCount } = useCart();
   const [open, setOpen] = useState(false);
   const role = (user?.role as Role | undefined) ?? "customer";
   const home = roleHome(role);
   const initials = (user?.name ?? user?.email ?? "U").slice(0, 1).toUpperCase();
+  const cartHref = user ? "/dashboard/cart" : "/login?redirect=/dashboard/cart";
 
   const onLogout = async () => {
     await authClient.signOut();
@@ -64,9 +67,13 @@ export function Navbar() {
           ) : user ? (
             <>
               {role === "customer" && (
-                <Link href="/dashboard/cart" className="relative inline-flex size-9 items-center justify-center rounded-md border text-muted-foreground hover:text-foreground">
+                <Link href={cartHref} className="relative inline-flex size-9 items-center justify-center rounded-md border text-muted-foreground hover:text-foreground" aria-label="Cart">
                   <ShoppingCart className="size-4" />
-                  <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] font-medium text-primary-foreground">0</span>
+                  {itemCount > 0 ? (
+                    <span className="absolute -right-1 -top-1 flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-medium text-primary-foreground">
+                      {itemCount}
+                    </span>
+                  ) : null}
                 </Link>
               )}
               <Link href={home} className="hidden text-sm font-medium text-foreground hover:text-primary md:inline">Dashboard</Link>
@@ -91,10 +98,15 @@ export function Navbar() {
               </DropdownMenu>
             </>
           ) : (
-            <div className="hidden items-center gap-2 md:flex">
-              <Button variant="outline" render={<Link href="/login" />}>Login</Button>
-              <Button render={<Link href="/register" />}>Register</Button>
-            </div>
+            <>
+              <Link href={cartHref} className="relative inline-flex size-9 items-center justify-center rounded-md border text-muted-foreground hover:text-foreground" aria-label="Cart">
+                <ShoppingCart className="size-4" />
+              </Link>
+              <div className="hidden items-center gap-2 md:flex">
+                <Button variant="outline" render={<Link href="/login" />}>Login</Button>
+                <Button render={<Link href="/register" />}>Register</Button>
+              </div>
+            </>
           )}
 
           <Sheet open={open} onOpenChange={setOpen}>
@@ -132,4 +144,5 @@ export function Navbar() {
     </header>
   );
 }
+
 

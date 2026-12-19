@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -37,7 +37,7 @@ export function ProductCard({ product }: Props) {
         )}
       </Link>
       <CardContent className="flex flex-1 flex-col gap-1 p-4">
-        <p className="text-xs text-muted-foreground">{p.store.name} · {p.category.name}</p>
+        <p className="text-xs text-muted-foreground">{p.store.name} Â· {p.category.name}</p>
         <Link href={`/products/${p._id}`} className="line-clamp-2 text-sm font-semibold text-foreground hover:text-primary">
           {p.name}
         </Link>
@@ -50,7 +50,7 @@ export function ProductCard({ product }: Props) {
         </div>
       </CardContent>
       <CardFooter className="flex-col gap-2 p-4 pt-0">
-        <AddToCartButton stock={p.stock} />
+        <AddToCartButton productId={p._id} stock={p.stock} />
         <Link href={`/products/${p._id}`} className="text-xs font-medium text-muted-foreground hover:text-primary">
           View Details
         </Link>
@@ -58,3 +58,4 @@ export function ProductCard({ product }: Props) {
     </Card>
   );
 }
+

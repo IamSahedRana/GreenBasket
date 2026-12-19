@@ -57,6 +57,7 @@ export type CartItem = {
   quantity: number;
   lineTotal: number;
   unavailable: boolean;
+  note?: string;
 };
 
 export type Cart = {
@@ -92,7 +93,7 @@ export type Order = {
   paymentMethod: "cod" | "stripe";
   paymentStatus: "unpaid" | "paid";
   orderStatus: string;
-  statusHistory: { status: string; at: string }[];
+  statusHistory: { status: string; at: string; note?: string }[];
   refundNeeded: boolean;
   createdAt: string;
 };
@@ -110,3 +111,4 @@ export type Transaction = {
   paidAt: string;
   createdAt: string;
 };
+
