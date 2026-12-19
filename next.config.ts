@@ -4,6 +4,13 @@ const nextConfig: NextConfig = {
   // This project uses classic dynamic rendering. Do not enable it again.
   cacheComponents: false,
   reactCompiler: true,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+      },
+    },
+  },
   images: {
     remotePatterns: [
       {
