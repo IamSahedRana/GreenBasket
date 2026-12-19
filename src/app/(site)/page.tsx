@@ -1,6 +1,6 @@
-export default function Home() {
+export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-1 items-center justify-center bg-background px-6">
+    <main className="flex min-h-[calc(100vh-8rem)] items-center justify-center px-6">
       <div className="text-center">
         <p className="text-sm font-semibold uppercase tracking-wide text-primary">
           GreenBasket
