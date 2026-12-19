@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // This project uses classic dynamic rendering. Do not enable it again.
+  cacheComponents: false,
   reactCompiler: true,
   images: {
     remotePatterns: [
