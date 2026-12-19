@@ -1,17 +1,37 @@
-export default function HomePage() {
+import { HeroSlider } from "@/components/home/hero-slider";
+import { TrustStrip } from "@/components/home/trust-strip";
+import { CategoryStrip } from "@/components/home/category-strip";
+import { FeaturedSection } from "@/components/home/featured-section";
+import { OffersSection } from "@/components/home/offers-section";
+import { StoresSection } from "@/components/home/stores-section";
+import { WhySection } from "@/components/home/why-section";
+import { HowItWorks } from "@/components/home/how-it-works";
+import { FaqSection } from "@/components/home/faq-section";
+import { getCategories, getProducts, getStores } from "@/lib/server-api";
+
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const [featured, offers, categories, stores] = await Promise.all([
+    getProducts({ sort: "newest", inStock: true, limit: 10 }),
+    getProducts({ discount: true, sort: "discount", limit: 4 }),
+    getCategories(),
+    getStores(),
+  ]);
+
+  const heroImages = featured.slice(0, 3).map((p) => p.image);
+
   return (
-    <main className="flex min-h-[calc(100vh-8rem)] items-center justify-center px-6">
-      <div className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-wide text-primary">
-          GreenBasket
-        </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-foreground">
-          Fresh groceries, coming soon
-        </h1>
-        <p className="mt-3 text-base text-muted-foreground">
-          We are getting your local stores ready.
-        </p>
-      </div>
+    <main>
+      <HeroSlider images={heroImages} />
+      <TrustStrip />
+      <CategoryStrip categories={categories} />
+      <FeaturedSection products={featured} />
+      <OffersSection products={offers} />
+      <StoresSection stores={stores} />
+      <WhySection />
+      <HowItWorks />
+      <FaqSection />
     </main>
   );
 }
