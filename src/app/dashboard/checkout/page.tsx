@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Loader2 } from "lucide-react";
@@ -31,6 +32,7 @@ type FormValues = z.infer<typeof schema>;
 
 export default function CheckoutPage() {
   const router = useRouter();
+  const qc = useQueryClient();
   const { cartQuery } = useCart();
   const cart = cartQuery.data?.data;
 
@@ -62,11 +64,11 @@ export default function CheckoutPage() {
         method: "POST",
         body: values,
       });
-      await cartQuery.refetch();
+      await qc.invalidateQueries({ queryKey: ["cart"] });
       router.push(`/dashboard/orders/${res.data.orderId}?placed=1`);
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
-        toast.error(err.message);
+        toast.error(err.message, { action: { label: "Back to cart", onClick: () => router.push("/dashboard/cart") } });
         return;
       }
       toast.error(err instanceof Error ? err.message : "Could not place order.");
