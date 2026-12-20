@@ -60,10 +60,15 @@ export default function CheckoutPage() {
 
   const onSubmit = async (values: FormValues) => {
     try {
-      const res = await api<{ orderId: string; orderNumber: string }>("/orders", {
+      const res = await api<{ orderId: string; orderNumber: string; paymentUrl?: string }>("/orders", {
         method: "POST",
         body: values,
       });
+      if (res.data.paymentUrl) {
+        window.location.href = res.data.paymentUrl;
+        await new Promise(() => {});
+        return;
+      }
       await qc.invalidateQueries({ queryKey: ["cart"] });
       router.push(`/dashboard/orders/${res.data.orderId}?placed=1`);
     } catch (err) {
@@ -114,9 +119,12 @@ export default function CheckoutPage() {
                     <RadioGroupItem value="cod" />
                     <span>Cash on Delivery</span>
                   </label>
-                  <label className="flex items-center gap-3 rounded-lg border p-3 text-sm opacity-60">
-                    <RadioGroupItem value="stripe" disabled />
-                    <span>Pay online with card (Stripe) <span className="text-xs text-muted-foreground">(Coming soon)</span></span>
+                  <label className="flex items-start gap-3 rounded-lg border p-3 text-sm">
+                    <RadioGroupItem value="stripe" className="mt-0.5" />
+                    <span>
+                      <span className="block">Pay online with card (Stripe)</span>
+                      <span className="text-xs text-muted-foreground">You will pay securely on Stripe&apos;s page. We never see your card details.</span>
+                    </span>
                   </label>
                 </RadioGroup>
               </div>
