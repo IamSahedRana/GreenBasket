@@ -108,7 +108,7 @@ export type Transaction = {
   amount: number;
   method: "cod" | "stripe";
   status: string;
-  paidAt: string;
+  paidAt: string | null;
   createdAt: string;
 };
 
