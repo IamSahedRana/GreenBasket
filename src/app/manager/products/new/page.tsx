@@ -1,11 +1,13 @@
-import { PageHeader } from "@/components/dashboard/page-header";
-import { EmptyState } from "@/components/dashboard/empty-state";
+﻿"use client";
 
-export default function Page() {
+import { PageHeader } from "@/components/dashboard/page-header";
+import { ProductForm } from "@/components/product/product-form";
+
+export default function NewProductPage() {
   return (
     <div className="space-y-6">
-      <PageHeader title="Add Product" description="Add a new product to your store." />
-      <EmptyState />
+      <PageHeader title="Add product" description="Add a new product to your store." />
+      <ProductForm mode="create" />
     </div>
   );
 }
