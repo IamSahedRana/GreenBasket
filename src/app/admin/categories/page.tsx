@@ -83,7 +83,7 @@ export default function AdminCategoriesPage() {
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-1">
                       <Button variant="ghost" size="icon-sm" onClick={() => openEdit(c)} aria-label="Edit"><Pencil className="size-4" /></Button>
-                      <ConfirmDialog title="Delete category?" description={`Delete ${c.name}? Categories with products cannot be deleted.`} confirmLabel="Delete" onConfirm={() => remove.mutateAsync(c._id)}>
+                      <ConfirmDialog title="Delete category?" description={`Delete ${c.name}? Categories with products cannot be deleted.`} confirmLabel="Delete" onConfirm={async () => { await remove.mutateAsync(c._id); }}>
                         <span className="inline-flex items-center text-destructive"><Trash2 className="size-4" /></span>
                       </ConfirmDialog>
                     </div>

@@ -158,7 +158,7 @@ export default function AdminStoresPage() {
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-1">
                       <Button variant="ghost" size="icon-sm" onClick={() => openEdit(s)} aria-label="Edit"><Pencil className="size-4" /></Button>
-                      <ConfirmDialog title="Delete store?" description={`Delete ${s.name}? This is only possible when the store has no products or orders.`} confirmLabel="Delete" onConfirm={() => remove.mutateAsync(s._id)}>
+                      <ConfirmDialog title="Delete store?" description={`Delete ${s.name}? This is only possible when the store has no products or orders.`} confirmLabel="Delete" onConfirm={async () => { await remove.mutateAsync(s._id); }}>
                         <span className="inline-flex items-center text-destructive"><Trash2 className="size-4" /></span>
                       </ConfirmDialog>
                     </div>
