@@ -48,10 +48,10 @@ const menus: Record<Role, NavItem[]> = {
 
 type ShellUser = { name?: string | null; email?: string | null; image?: string | null };
 
-export function DashboardShell({ role, user, children }: { role: Role; user: ShellUser; children: React.ReactNode }) {
+export function DashboardShell({ role, user, children, items: itemsProp }: { role: Role; user: ShellUser; children: React.ReactNode; items?: NavItem[] }) {
   const pathname = usePathname();
   const router = useRouter();
-  const items = menus[role];
+  const items = itemsProp ?? menus[role];
   const home = roleHome(role);
   const initials = (user.name ?? user.email ?? "U").slice(0, 1).toUpperCase();
 

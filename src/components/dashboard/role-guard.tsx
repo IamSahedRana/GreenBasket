@@ -19,7 +19,7 @@ function FullPageSkeleton() {
   );
 }
 
-function RoleGuardInner({ allow, children }: { allow: Role; children: React.ReactNode }) {
+function RoleGuardInner({ allow, children, items }: { allow: Role; children: React.ReactNode; items?: { href: string; label: string; icon: import("lucide-react").LucideIcon }[] }) {
   const { user, isPending } = useCurrentUser();
   const router = useRouter();
   const pathname = usePathname();
@@ -42,13 +42,13 @@ function RoleGuardInner({ allow, children }: { allow: Role; children: React.Reac
   const role = (user.role as Role | undefined) ?? "customer";
   if (role !== allow) return <FullPageSkeleton />;
 
-  return <DashboardShell role={allow} user={user}>{children}</DashboardShell>;
+  return <DashboardShell role={allow} user={user} items={items}>{children}</DashboardShell>;
 }
 
-export function RoleGuard({ allow, children }: { allow: Role; children: React.ReactNode }) {
+export function RoleGuard({ allow, children, items }: { allow: Role; children: React.ReactNode; items?: { href: string; label: string; icon: import("lucide-react").LucideIcon }[] }) {
   return (
     <Suspense fallback={<FullPageSkeleton />}>
-      <RoleGuardInner allow={allow}>{children}</RoleGuardInner>
+      <RoleGuardInner allow={allow} items={items}>{children}</RoleGuardInner>
     </Suspense>
   );
 }

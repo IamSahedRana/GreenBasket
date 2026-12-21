@@ -112,3 +112,19 @@ export type Transaction = {
   createdAt: string;
 };
 
+
+export type ManagerStats = {
+  counts: {
+    products: number;
+    available: number;
+    lowStock: number;
+    outOfStock: number;
+    orders: number;
+    pending: number;
+    completed: number;
+  };
+  sales: number;
+  salesByDay: { date: string; sales: number }[];
+  ordersByStatus: { status: string; count: number }[];
+  stockBreakdown: { label: "Available" | "Low stock" | "Out of stock"; count: number }[];
+};
