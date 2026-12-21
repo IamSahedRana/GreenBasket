@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -77,7 +77,10 @@ export function DashboardShell({ role, user, children, items: itemsProp }: { rol
             <SidebarGroupContent>
               <SidebarMenu>
                 {items.map((item) => {
-                  const active = pathname === item.href;
+                  const isRoot = item.href === home;
+                  const active = isRoot
+                    ? pathname === item.href
+                    : pathname === item.href || pathname.startsWith(item.href + "/") || (item.href === "/dashboard/cart" && pathname === "/dashboard/checkout");
                   return (
                     <SidebarMenuItem key={item.href}>
                       <SidebarMenuButton isActive={active} tooltip={item.label} render={<Link href={item.href} />}>
@@ -133,3 +136,4 @@ export function DashboardShell({ role, user, children, items: itemsProp }: { rol
     </SidebarProvider>
   );
 }
+

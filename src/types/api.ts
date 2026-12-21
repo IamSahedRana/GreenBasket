@@ -128,3 +128,11 @@ export type ManagerStats = {
   ordersByStatus: { status: string; count: number }[];
   stockBreakdown: { label: "Available" | "Low stock" | "Out of stock"; count: number }[];
 };
+
+export type CustomerStats = {
+  counts: { total: number; pending: number; completed: number; cancelled: number };
+  totalSpent: number;
+  ordersByStatus: { status: string; count: number }[];
+  spendByMonth: { month: string; amount: number }[];
+  recentOrders: Order[];
+};
