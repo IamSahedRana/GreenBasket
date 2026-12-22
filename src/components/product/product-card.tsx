@@ -20,7 +20,7 @@ export function ProductCard({ product }: Props) {
           alt={p.name}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
         />
         {hasDiscount && (
           <Badge className="absolute left-2 top-2">{p.discountPercent}% off</Badge>
@@ -37,7 +37,7 @@ export function ProductCard({ product }: Props) {
         )}
       </Link>
       <CardContent className="flex flex-1 flex-col gap-1 p-4">
-        <p className="text-xs text-muted-foreground">{p.store.name} Â· {p.category.name}</p>
+        <p className="text-xs text-muted-foreground">{p.store.name} · {p.category.name}</p>
         <Link href={`/products/${p._id}`} className="line-clamp-2 text-sm font-semibold text-foreground hover:text-primary">
           {p.name}
         </Link>

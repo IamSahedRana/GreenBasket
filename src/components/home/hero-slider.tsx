@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Autoplay from "embla-carousel-autoplay";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import { cn } from "cn";
@@ -29,6 +29,7 @@ type Props = { images: string[] };
 export function HeroSlider({ images }: Props) {
   const [api, setApi] = React.useState<CarouselApi>();
   const [active, setActive] = React.useState(0);
+  const reduceMotion = useReducedMotion();
   const plugin = React.useRef(Autoplay({ delay: 5000, stopOnInteraction: true, stopOnMouseEnter: true }));
 
   React.useEffect(() => {
@@ -51,9 +52,9 @@ export function HeroSlider({ images }: Props) {
                 <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
                   <motion.div
                     key={active === i ? `active-${i}-${active}` : `idle-${i}`}
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                     animate={active === i ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-                    transition={{ duration: 0.45, ease: "easeOut" }}
+                    transition={reduceMotion ? { duration: 0 } : { duration: 0.45, ease: "easeOut" }}
                     className="max-w-xl"
                   >
                     <p className="text-sm font-semibold uppercase tracking-wide text-primary">Your local grocery market</p>
