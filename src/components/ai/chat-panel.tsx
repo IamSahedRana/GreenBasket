@@ -15,16 +15,19 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import type { Product } from "@/types/api";
+import { AssistantProductCard } from "./assistant-product-card";
 
 type ChatMessage = {
   id: string;
   role: "user" | "assistant";
   text: string;
+  products?: Product[];
   error?: boolean;
   retryText?: string;
 };
 
-type AiChatData = { reply: string };
+type AiChatData = { reply: string; products: Product[] };
 
 const suggestions = [
   "Plan a weekly grocery list for 2 people",
@@ -60,7 +63,10 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
 
     void api<AiChatData>("/ai/chat", { method: "POST", body: { message: text.trim(), history } })
       .then((response) => {
-        setMessages([...base, { id: nextId(), role: "assistant", text: response.data.reply }]);
+        setMessages([
+          ...base,
+          { id: nextId(), role: "assistant", text: response.data.reply, products: response.data.products },
+        ]);
       })
       .catch((error: unknown) => {
         const messageText =
@@ -133,20 +139,29 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
             key={message.id}
             className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
           >
-            <div
-              className={`max-w-[88%] rounded-lg px-3 py-2 text-sm whitespace-pre-line ${
-                message.role === "user"
-                  ? "bg-primary text-primary-foreground"
-                  : message.error
-                    ? "bg-destructive/10 text-destructive"
-                    : "bg-muted text-foreground"
-              }`}
-            >
-              <p>{message.text}</p>
-              {message.error && message.retryText && (
-                <Button type="button" variant="link" size="sm" className="mt-1 px-0" disabled={pending} onClick={() => retry(message)}>
-                  <AlertCircle data-icon="inline-start" /> Retry
-                </Button>
+            <div className={`max-w-[92%] ${message.role === "user" ? "" : "space-y-2"}`}>
+              <div
+                className={`rounded-lg px-3 py-2 text-sm whitespace-pre-line ${
+                  message.role === "user"
+                    ? "bg-primary text-primary-foreground"
+                    : message.error
+                      ? "bg-destructive/10 text-destructive"
+                      : "bg-muted text-foreground"
+                }`}
+              >
+                <p>{message.text}</p>
+                {message.error && message.retryText && (
+                  <Button type="button" variant="link" size="sm" className="mt-1 px-0" disabled={pending} onClick={() => retry(message)}>
+                    <AlertCircle data-icon="inline-start" /> Retry
+                  </Button>
+                )}
+              </div>
+              {message.products && message.products.length > 0 && (
+                <div className="flex gap-2 overflow-x-auto pb-1">
+                  {message.products.map((product) => (
+                    <AssistantProductCard key={product._id} product={product} />
+                  ))}
+                </div>
               )}
             </div>
           </div>
