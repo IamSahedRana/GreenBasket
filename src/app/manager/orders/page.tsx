@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { formatUSD } from "@/lib/format";
 import type { Order } from "@/types/api";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { DataTableShell } from "@/components/dashboard/data-table-shell";
+import { EmptyState } from "@/components/dashboard/empty-state";
 import { ManagerOrderActions, PaymentBadge, StatusBadge, statusLabel } from "@/components/dashboard/manager-order-actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,6 +18,7 @@ const STATUSES = ["all", "pending", "confirmed", "processing", "ready", "out_for
 type StatusFilter = (typeof STATUSES)[number];
 
 export default function ManagerOrdersPage() {
+  useEffect(() => { document.title = "Orders | GreenBasket"; }, []);
   const [status, setStatus] = useState<StatusFilter>("all");
   const [q, setQ] = useState("");
   const [search, setSearch] = useState("");
@@ -62,9 +64,9 @@ export default function ManagerOrdersPage() {
         {isLoading ? (
           <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-12 w-full" />)}</div>
         ) : error ? (
-          <div className="py-8 text-center"><p className="text-sm text-muted-foreground">Could not load orders.</p><button className="mt-2 text-sm font-medium underline" onClick={() => void refetch()}>Try again</button></div>
+          <EmptyState title="Could not load orders" hint="Check your connection and try again." action={<Button variant="outline" onClick={() => void refetch()}>Try again</Button>} />
         ) : orders.length === 0 ? (
-          <div className="py-10 text-center"><p className="text-sm text-muted-foreground">No orders found.</p></div>
+          <EmptyState title="No orders found" hint="Orders from your store will appear here." />
         ) : (
           <Table>
             <TableHeader><TableRow>

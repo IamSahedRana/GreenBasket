@@ -74,11 +74,12 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
       <div className="mx-auto max-w-[1280px] px-4 py-16 text-center md:px-6">
         <h1 className="text-2xl font-bold text-foreground">{notFound ? "Product not found" : "Could not load product"}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          {notFound ? "This product may have been removed or is unavailable." : "Please try again."}
+          {notFound ? "This product may have been removed or is unavailable." : "Check your connection and try again."}
         </p>
-        <Button className="mt-6" nativeButton={false} render={<Link href="/shop" />}>
-          Back to shop
-        </Button>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          {!notFound ? <Button variant="outline" onClick={() => void query.refetch()}>Try again</Button> : null}
+          <Button nativeButton={false} render={<Link href="/shop" />}>Back to shop</Button>
+        </div>
       </div>
     );
   }

@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { use } from "react";
+import { useEffect, use } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { ProductForm } from "@/components/product/product-form";
@@ -10,6 +10,7 @@ import { api } from "@/lib/api";
 import type { Product } from "@/types/api";
 
 export default function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
+  useEffect(() => { document.title = "Edit product | GreenBasket"; }, []);
   const { id } = use(params);
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["manager-product", id],

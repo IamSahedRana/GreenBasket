@@ -105,7 +105,12 @@ export function ProductForm({ mode, productId, initial }: { mode: "create" | "ed
             </div>
             <div className="space-y-2">
               <Label>Category</Label>
-              {cats.isLoading ? <Skeleton className="h-9 w-full" /> : cats.error ? <p className="text-xs text-destructive">Could not load categories.</p> : (
+              {cats.isLoading ? <Skeleton className="h-9 w-full" /> : cats.error ? (
+                <div className="space-y-2">
+                  <p className="text-xs text-destructive">Could not load categories.</p>
+                  <Button type="button" variant="outline" size="sm" onClick={() => void cats.refetch()}>Retry</Button>
+                </div>
+              ) : (
                 <Select value={form.watch("categoryId")} onValueChange={(v) => form.setValue("categoryId", v ?? "", { shouldValidate: true })}>
                   <SelectTrigger className="w-full"><SelectValue placeholder="Select a category" /></SelectTrigger>
                   <SelectContent>{(cats.data?.data ?? []).map((c) => <SelectItem key={c._id} value={c._id}>{c.name}</SelectItem>)}</SelectContent>

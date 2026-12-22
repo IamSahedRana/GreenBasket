@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
@@ -29,6 +29,7 @@ const STATUS_TABS = [
 ] as const;
 
 export default function OrdersPage() {
+  useEffect(() => { document.title = "My orders | GreenBasket"; }, []);
   const [status, setStatus] = useState("all");
   const [page, setPage] = useState(1);
   const qc = useQueryClient();
@@ -58,9 +59,9 @@ export default function OrdersPage() {
       {query.isLoading ? (
         <div className="space-y-2">{[1,2,3].map((i) => <Skeleton key={i} className="h-12 w-full" />)}</div>
       ) : query.isError ? (
-        <EmptyState title="Could not load orders" message="Please try again." action={<Button onClick={() => query.refetch()}>Retry</Button>} />
+        <EmptyState title="Could not load orders" hint="Check your connection and try again." action={<Button variant="outline" onClick={() => query.refetch()}>Try again</Button>} />
       ) : orders.length === 0 ? (
-        <EmptyState title="No orders found" message="Your orders will appear here." action={<Button nativeButton={false} render={<Link href="/shop" />}>Shop now</Button>} />
+        <EmptyState title="No orders found" hint="Your orders will appear here once you place one." action={<Button nativeButton={false} render={<Link href="/shop" />}>Shop now</Button>} />
       ) : (
         <div className="overflow-x-auto rounded-xl border bg-card">
           <Table>

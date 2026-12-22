@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -13,6 +13,7 @@ import { useManagerStore } from "@/components/dashboard/manager-store-context";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { DataTableShell } from "@/components/dashboard/data-table-shell";
 import { ConfirmDialog } from "@/components/dashboard/confirm-dialog";
+import { EmptyState } from "@/components/dashboard/empty-state";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -30,6 +31,7 @@ function StockBadge({ stock }: { stock: number }) {
 }
 
 export default function ManagerProductsPage() {
+  useEffect(() => { document.title = "My store | GreenBasket"; }, []);
   const { store } = useManagerStore();
   const qc = useQueryClient();
   const [q, setQ] = useState("");
@@ -96,12 +98,9 @@ export default function ManagerProductsPage() {
         {isLoading ? (
           <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-12 w-full" />)}</div>
         ) : error ? (
-          <div className="py-8 text-center"><p className="text-sm text-muted-foreground">Could not load products.</p><button className="mt-2 text-sm font-medium underline" onClick={() => void refetch()}>Try again</button></div>
+          <EmptyState title="Could not load products" hint="Check your connection and try again." action={<Button variant="outline" onClick={() => void refetch()}>Try again</Button>} />
         ) : products.length === 0 ? (
-          <div className="py-10 text-center">
-            <p className="text-sm text-muted-foreground">No products found.</p>
-            <Button className="mt-3" render={<Link href="/manager/products/new" />}>Add product</Button>
-          </div>
+          <EmptyState title="No products found" hint="Add your first product to start selling." action={<Button render={<Link href="/manager/products/new" />}>Add product</Button>} />
         ) : (
           <Table>
             <TableHeader><TableRow>

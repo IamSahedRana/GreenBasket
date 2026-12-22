@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/dashboard/page-header";
@@ -20,6 +20,7 @@ import { formatDate } from "@/lib/format";
 type Manager = { _id: string; name: string; email: string; isActive: boolean; storeName: string | null; createdAt?: string };
 
 export default function AdminManagersPage() {
+  useEffect(() => { document.title = "Managers | GreenBasket"; }, []);
   const qc = useQueryClient();
   const [q, setQ] = useState("");
   const [search, setSearch] = useState("");
@@ -79,9 +80,9 @@ export default function AdminManagersPage() {
         {query.isLoading ? (
           <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-10 w-full" />)}</div>
         ) : query.error ? (
-          <div className="py-8 text-center"><p className="text-sm text-muted-foreground">Could not load managers.</p><Button variant="link" onClick={() => void query.refetch()}>Try again</Button></div>
+          <EmptyState title="Could not load managers" hint="Check your connection and try again." action={<Button variant="outline" onClick={() => void query.refetch()}>Try again</Button>} />
         ) : managers.length === 0 ? (
-          <EmptyState title="No managers found" message="Try a different search or wait for a manager to register." />
+          <EmptyState title="No managers found" hint="Try a different search or wait for a manager to register." />
         ) : (
           <Table>
             <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Email</TableHead><TableHead>Store</TableHead><TableHead>Status</TableHead><TableHead>Joined</TableHead><TableHead className="text-right">Active</TableHead></TableRow></TableHeader>

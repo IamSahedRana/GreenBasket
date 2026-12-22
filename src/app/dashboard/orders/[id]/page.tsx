@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { use } from "react";
+import { use, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -28,9 +28,22 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
     onError: (e) => toast.error(e instanceof Error ? e.message : "Could not cancel order."),
   });
 
+  useEffect(() => {
+    if (query.data?.data?.orderNumber) document.title = `Order ${query.data.data.orderNumber} | GreenBasket`;
+  }, [query.data?.data?.orderNumber]);
+
   if (query.isLoading) return <div className="space-y-4"><Skeleton className="h-8 w-64" /><Skeleton className="h-48 w-full" /></div>;
   if (query.isError || !query.data?.data) {
-    return <div className="space-y-4"><h1 className="text-2xl font-semibold">Order not found</h1><p className="text-sm text-muted-foreground">We could not load this order.</p><Button nativeButton={false} render={<Link href="/dashboard/orders" />}>Back to orders</Button></div>;
+    return (
+      <div className="space-y-4">
+        <h1 className="text-2xl font-semibold text-foreground">Could not load order</h1>
+        <p className="text-sm text-muted-foreground">Check your connection and try again.</p>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={() => void query.refetch()}>Try again</Button>
+          <Button nativeButton={false} render={<Link href="/dashboard/orders" />}>Back to orders</Button>
+        </div>
+      </div>
+    );
   }
 
   const o = query.data.data;

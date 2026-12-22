@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, XAxis, YAxis } from "recharts";
 import { ShoppingBag, Clock, CheckCircle2, XCircle, DollarSign } from "lucide-react";
@@ -42,6 +43,7 @@ function statusBadge(status: string) {
 
 export default function CustomerOverviewPage() {
   const { user } = useCurrentUser();
+  useEffect(() => { document.title = "Dashboard | GreenBasket"; }, []);
   const firstName = (user?.name ?? "there").trim().split(/\s+/)[0] || "there";
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["stats", "customer"],
@@ -62,9 +64,9 @@ export default function CustomerOverviewPage() {
     return (
       <div className="space-y-6">
         <PageHeader title={`Hello, ${firstName}`} description="Your account at a glance." />
-        <div className="rounded-xl border border-dashed p-8 text-center">
+        <div className="rounded-xl border border-dashed bg-card p-8 text-center">
           <p className="text-sm text-muted-foreground">Could not load your dashboard.</p>
-          <button className="mt-2 text-sm font-medium underline" onClick={() => void refetch()}>Try again</button>
+          <Button variant="outline" className="mt-3" onClick={() => void refetch()}>Try again</Button>
         </div>
       </div>
     );
@@ -87,7 +89,7 @@ export default function CustomerOverviewPage() {
       </div>
 
       {stats.counts.total === 0 ? (
-        <EmptyState title="No orders yet" message="Your order stats will appear here after your first purchase." action={<Button render={<Link href="/shop" />}>Shop Now</Button>} />
+        <EmptyState title="No orders yet" hint="Your order stats will appear here after your first purchase." action={<Button render={<Link href="/shop" />}>Shop now</Button>} />
       ) : (
         <>
           <div className="grid gap-4 xl:grid-cols-2">

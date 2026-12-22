@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -32,6 +32,7 @@ function FieldError({ message }: { message?: string }) {
 }
 
 export default function AdminCategoriesPage() {
+  useEffect(() => { document.title = "Categories | GreenBasket"; }, []);
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Category | null>(null);
@@ -68,9 +69,9 @@ export default function AdminCategoriesPage() {
         {query.isLoading ? (
           <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-10 w-full" />)}</div>
         ) : query.error ? (
-          <div className="py-8 text-center"><p className="text-sm text-muted-foreground">Could not load categories.</p><Button variant="link" onClick={() => void query.refetch()}>Try again</Button></div>
+          <EmptyState title="Could not load categories" hint="Check your connection and try again." action={<Button variant="outline" onClick={() => void query.refetch()}>Try again</Button>} />
         ) : categories.length === 0 ? (
-          <EmptyState title="No categories yet" message="Create a category to organize products." action={<Button onClick={openCreate}>Add category</Button>} />
+          <EmptyState title="No categories yet" hint="Create a category to organize products." action={<Button onClick={openCreate}>Add category</Button>} />
         ) : (
           <Table>
             <TableHeader><TableRow><TableHead>Image</TableHead><TableHead>Name</TableHead><TableHead>Products</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
@@ -83,8 +84,8 @@ export default function AdminCategoriesPage() {
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-1">
                       <Button variant="ghost" size="icon-sm" onClick={() => openEdit(c)} aria-label="Edit"><Pencil className="size-4" /></Button>
-                      <ConfirmDialog title="Delete category?" description={`Delete ${c.name}? Categories with products cannot be deleted.`} confirmLabel="Delete" onConfirm={async () => { await remove.mutateAsync(c._id); }}>
-                        <span className="inline-flex items-center text-destructive"><Trash2 className="size-4" /></span>
+                      <ConfirmDialog ariaLabel={`Delete ${c.name}`} title="Delete category?" description={`Delete ${c.name}? Categories with products cannot be deleted.`} confirmLabel="Delete" onConfirm={async () => { await remove.mutateAsync(c._id); }}>
+                        <span className="inline-flex items-center text-destructive"><Trash2 className="size-4" aria-hidden="true" /></span>
                       </ConfirmDialog>
                     </div>
                   </TableCell>

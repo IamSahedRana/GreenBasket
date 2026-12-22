@@ -32,6 +32,7 @@ function statusVariant(status: string): "secondary" | "destructive" | "outline" 
 }
 
 export default function AdminTransactionsPage() {
+  useEffect(() => { document.title = "Transactions | GreenBasket"; }, []);
   const [q, setQ] = useState("");
   const [debouncedQ, setDebouncedQ] = useState("");
   const [status, setStatus] = useState("all");
@@ -88,9 +89,9 @@ export default function AdminTransactionsPage() {
         {query.isLoading ? (
           <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-10 w-full" />)}</div>
         ) : query.error ? (
-          <div className="py-8 text-center"><p className="text-sm text-muted-foreground">Could not load transactions.</p><Button variant="link" onClick={() => void query.refetch()}>Try again</Button></div>
+          <EmptyState title="Could not load transactions" hint="Check your connection and try again." action={<Button variant="outline" onClick={() => void query.refetch()}>Try again</Button>} />
         ) : items.length === 0 ? (
-          <EmptyState title="No transactions found" message={hasFilters ? "Try clearing filters or searching differently." : "Transactions will appear after orders are placed."} />
+          <EmptyState title="No transactions found" hint={hasFilters ? "Try clearing filters or searching differently." : "Transactions will appear after orders are placed."} />
         ) : (
           <Table>
             <TableHeader><TableRow><TableHead>Transaction ID</TableHead><TableHead>Order</TableHead><TableHead>Customer</TableHead><TableHead>Amount</TableHead><TableHead>Method</TableHead><TableHead>Status</TableHead><TableHead>Date</TableHead></TableRow></TableHeader>

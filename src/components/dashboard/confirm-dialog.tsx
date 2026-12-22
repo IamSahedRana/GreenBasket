@@ -21,6 +21,7 @@ type ConfirmDialogProps = {
   destructive?: boolean;
   onConfirm: () => Promise<void> | void;
   children: React.ReactNode;
+  ariaLabel?: string;
 };
 
 export function ConfirmDialog({
@@ -30,6 +31,7 @@ export function ConfirmDialog({
   destructive = true,
   onConfirm,
   children,
+  ariaLabel,
 }: ConfirmDialogProps) {
   const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
@@ -50,7 +52,7 @@ export function ConfirmDialog({
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
-      <AlertDialogTrigger render={<Button variant="ghost" size="sm" />}>{children}</AlertDialogTrigger>
+      <AlertDialogTrigger render={<Button variant="ghost" size="sm" aria-label={ariaLabel} />}>{children}</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>

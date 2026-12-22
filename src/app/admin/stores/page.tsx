@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -42,6 +42,7 @@ function FieldError({ message }: { message?: string }) {
 }
 
 export default function AdminStoresPage() {
+  useEffect(() => { document.title = "Stores | GreenBasket"; }, []);
   const qc = useQueryClient();
   const [q, setQ] = useState("");
   const [search, setSearch] = useState("");
@@ -140,9 +141,9 @@ export default function AdminStoresPage() {
         {storesQuery.isLoading ? (
           <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-10 w-full" />)}</div>
         ) : storesQuery.error ? (
-          <div className="py-8 text-center"><p className="text-sm text-muted-foreground">Could not load stores.</p><Button variant="link" onClick={() => void storesQuery.refetch()}>Try again</Button></div>
+          <EmptyState title="Could not load stores" hint="Check your connection and try again." action={<Button variant="outline" onClick={() => void storesQuery.refetch()}>Try again</Button>} />
         ) : stores.length === 0 ? (
-          <EmptyState title="No stores yet" message="Create a store and assign a manager." action={<Button onClick={openCreate}>Add store</Button>} />
+          <EmptyState title="No stores yet" hint="Create a store and assign a manager." action={<Button onClick={openCreate}>Add store</Button>} />
         ) : (
           <Table>
             <TableHeader><TableRow><TableHead>Logo</TableHead><TableHead>Name</TableHead><TableHead>Address</TableHead><TableHead>Manager</TableHead><TableHead>Products</TableHead><TableHead>Status</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
@@ -158,8 +159,8 @@ export default function AdminStoresPage() {
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-1">
                       <Button variant="ghost" size="icon-sm" onClick={() => openEdit(s)} aria-label="Edit"><Pencil className="size-4" /></Button>
-                      <ConfirmDialog title="Delete store?" description={`Delete ${s.name}? This is only possible when the store has no products or orders.`} confirmLabel="Delete" onConfirm={async () => { await remove.mutateAsync(s._id); }}>
-                        <span className="inline-flex items-center text-destructive"><Trash2 className="size-4" /></span>
+                      <ConfirmDialog ariaLabel={`Delete ${s.name}`} title="Delete store?" description={`Delete ${s.name}? This is only possible when the store has no products or orders.`} confirmLabel="Delete" onConfirm={async () => { await remove.mutateAsync(s._id); }}>
+                        <span className="inline-flex items-center text-destructive"><Trash2 className="size-4" aria-hidden="true" /></span>
                       </ConfirmDialog>
                     </div>
                   </TableCell>

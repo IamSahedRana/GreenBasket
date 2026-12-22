@@ -1,4 +1,5 @@
 ﻿"use client";
+import { useEffect } from "react";
 
 import { useQuery } from "@tanstack/react-query";
 import { PageHeader } from "@/components/dashboard/page-header";
@@ -10,6 +11,7 @@ import { api } from "@/lib/api";
 type Profile = { name?: string | null; email?: string | null; image?: string | null; phone?: string | null; address?: string | null };
 
 export default function ManagerProfilePage() {
+  useEffect(() => { document.title = "Profile | GreenBasket"; }, []);
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["profile", "me"],
     queryFn: () => api<Profile>("/profile/me"),

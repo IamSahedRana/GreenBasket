@@ -1,4 +1,5 @@
 ﻿"use client";
+import { useEffect } from "react";
 
 import { useQuery } from "@tanstack/react-query";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, XAxis, YAxis } from "recharts";
@@ -7,6 +8,7 @@ import { PageHeader } from "@/components/dashboard/page-header";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { ChartCard } from "@/components/dashboard/chart-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, type ChartConfig } from "@/components/ui/chart";
 import { api } from "@/lib/api";
 import { formatUSD } from "@/lib/format";
@@ -30,6 +32,7 @@ function shortDate(value: string) {
 }
 
 export default function ManagerOverviewPage() {
+  useEffect(() => { document.title = "Manager overview | GreenBasket"; }, []);
   const { hasStore, loading: storeLoading, noStore } = useManagerStore();
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["stats", "manager"],
@@ -71,9 +74,9 @@ export default function ManagerOverviewPage() {
     return (
       <div className="space-y-6">
         <PageHeader title="Overview" description="Your store performance at a glance." />
-        <div className="rounded-xl border border-dashed p-8 text-center">
+        <div className="rounded-xl border border-dashed bg-card p-8 text-center">
           <p className="text-sm text-muted-foreground">Could not load stats.</p>
-          <button className="mt-2 text-sm font-medium underline" onClick={() => void refetch()}>Try again</button>
+          <Button variant="outline" className="mt-3" onClick={() => void refetch()}>Try again</Button>
         </div>
       </div>
     );

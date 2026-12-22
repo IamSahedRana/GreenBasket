@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Loader2, Minus, Plus, Trash2 } from "lucide-react";
+import { Minus, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { EmptyState } from "@/components/dashboard/empty-state";
@@ -41,6 +41,7 @@ function QtyStepper({ item, onChange, busy }: { item: CartItem; onChange: (q: nu
 }
 
 export default function CartPage() {
+  useEffect(() => { document.title = "Cart | GreenBasket"; }, []);
   const { cartQuery, updateItem, removeItem } = useCart();
   const cart = cartQuery.data?.data;
 
@@ -57,7 +58,7 @@ export default function CartPage() {
     return (
       <div className="space-y-6">
         <PageHeader title="Cart" description="Review items before checkout." />
-        <EmptyState title="Could not load cart" message="Please try again." action={<Button onClick={() => cartQuery.refetch()}>Retry</Button>} />
+        <EmptyState title="Could not load cart" hint="Check your connection and try again." action={<Button onClick={() => cartQuery.refetch()}>Try again</Button>} />
       </div>
     );
   }
@@ -66,7 +67,7 @@ export default function CartPage() {
     return (
       <div className="space-y-6">
         <PageHeader title="Cart" description="Review items before checkout." />
-        <EmptyState title="Your cart is empty" message="Add some fresh items to get started." action={<Button nativeButton={false} render={<Link href="/shop" />}>Shop now</Button>} />
+        <EmptyState title="Your cart is empty" hint="Add some fresh items to get started." action={<Button nativeButton={false} render={<Link href="/shop" />}>Shop now</Button>} />
       </div>
     );
   }
@@ -110,7 +111,7 @@ export default function CartPage() {
                   <div className="flex items-center gap-2">
                     {!item.unavailable ? <QtyStepper item={item} busy={updateItem.isPending} onChange={(q) => onQtyChange(item.product._id, q)} /> : null}
                     <Button type="button" variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={() => onRemove(item.product._id, item.product.name)}>
-                      <Trash2 className="size-4" data-icon="inline-start" /> {item.unavailable ? "Remove" : "Remove"}
+                      <Trash2 className="size-4" data-icon="inline-start" /> Remove
                     </Button>
                   </div>
                 </div>
