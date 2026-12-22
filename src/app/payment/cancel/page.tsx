@@ -71,5 +71,6 @@ function CancelContent() {
 }
 
 export default function PaymentCancelPage() {
+  useEffect(() => { document.title = "Payment cancelled | GreenBasket"; }, []);
   return <Suspense fallback={<div className="mx-auto max-w-lg px-4 py-16"><Skeleton className="h-56 rounded-xl" /></div>}><CancelContent /></Suspense>;
 }

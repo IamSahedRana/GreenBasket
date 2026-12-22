@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { roleHome, safeRedirect, type Role } from "@/lib/roles";
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,7 @@ type Values = z.infer<typeof schema>;
 
 function LoginForm() {
   const router = useRouter();
+  useEffect(() => { document.title = "Log in | GreenBasket"; }, []);
   const searchParams = useSearchParams();
   const [googleLoading, setGoogleLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -107,6 +108,7 @@ function LoginForm() {
               {form.formState.errors.password && <p className="text-sm text-destructive">{form.formState.errors.password.message}</p>}
             </div>
             <Button type="submit" className="w-full" disabled={busy || googleLoading}>
+              {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
               {busy ? "Logging in..." : "Log in"}
             </Button>
           </form>
@@ -115,6 +117,7 @@ function LoginForm() {
             <div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-2 text-muted-foreground">Or</span></div>
           </div>
           <Button type="button" variant="outline" className="w-full" onClick={handleGoogle} disabled={busy || googleLoading}>
+            {googleLoading ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
             {googleLoading ? "Connecting..." : "Continue with Google"}
           </Button>
           <p className="text-center text-sm text-muted-foreground">

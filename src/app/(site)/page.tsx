@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { HeroSlider } from "@/components/home/hero-slider";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { CategoryStrip } from "@/components/home/category-strip";
@@ -10,6 +11,7 @@ import { FaqSection } from "@/components/home/faq-section";
 import { getCategories, getProducts, getStores } from "@/lib/server-api";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Home | GreenBasket" };
 
 export default async function HomePage() {
   const [featured, offers, categories, stores] = await Promise.all([

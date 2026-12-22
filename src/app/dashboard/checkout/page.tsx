@@ -31,6 +31,7 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>;
 
 export default function CheckoutPage() {
+  useEffect(() => { document.title = "Checkout | GreenBasket"; }, []);
   const router = useRouter();
   const qc = useQueryClient();
   const { cartQuery } = useCart();

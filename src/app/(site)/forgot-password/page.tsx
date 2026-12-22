@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
@@ -18,6 +20,7 @@ const schema = z.object({
 type Values = z.infer<typeof schema>;
 
 export default function ForgotPasswordPage() {
+  useEffect(() => { document.title = "Forgot password | GreenBasket"; }, []);
   const form = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: { email: "" },
@@ -53,6 +56,7 @@ export default function ForgotPasswordPage() {
               {form.formState.errors.email && <p className="text-sm text-destructive">{form.formState.errors.email.message}</p>}
             </div>
             <Button type="submit" className="w-full" disabled={busy}>
+              {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
               {busy ? "Sending..." : "Send reset link"}
             </Button>
           </form>

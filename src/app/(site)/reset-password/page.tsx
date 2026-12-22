@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { passwordSchema } from "@/lib/password";
@@ -29,6 +30,7 @@ type Values = z.infer<typeof schema>;
 
 function ResetPasswordForm() {
   const router = useRouter();
+  useEffect(() => { document.title = "Reset password | GreenBasket"; }, []);
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
   const errorParam = searchParams.get("error");
@@ -99,6 +101,7 @@ function ResetPasswordForm() {
               )}
             </div>
             <Button type="submit" className="w-full" disabled={busy}>
+              {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
               {busy ? "Updating..." : "Update password"}
             </Button>
           </form>

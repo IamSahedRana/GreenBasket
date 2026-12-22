@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AlertCircle } from "lucide-react";
@@ -51,5 +51,6 @@ function FailContent() {
 }
 
 export default function PaymentFailPage() {
+  useEffect(() => { document.title = "Payment failed | GreenBasket"; }, []);
   return <Suspense fallback={<div className="mx-auto max-w-lg px-4 py-16"><Skeleton className="h-56 rounded-xl" /></div>}><FailContent /></Suspense>;
 }

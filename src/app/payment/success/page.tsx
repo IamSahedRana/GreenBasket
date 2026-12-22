@@ -129,5 +129,6 @@ function SuccessContent() {
 }
 
 export default function PaymentSuccessPage() {
+  useEffect(() => { document.title = "Payment confirmed | GreenBasket"; }, []);
   return <Suspense fallback={<div className="mx-auto max-w-lg px-4 py-16"><Skeleton className="h-56 rounded-xl" /></div>}><SuccessContent /></Suspense>;
 }

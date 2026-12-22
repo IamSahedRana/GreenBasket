@@ -105,7 +105,7 @@ export function ManagerOrderActions({ order }: { order: Order }) {
             <div className="space-y-1">
               {order.statusHistory.map((h, i) => (
                 <div key={i} className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>{statusLabel(h.status)}{h.note ? ` — ${h.note}` : ""}</span>
+                  <span>{statusLabel(h.status)}{h.note ? ` - ${h.note}` : ""}</span>
                   <span>{new Date(h.at).toLocaleString()}</span>
                 </div>
               ))}

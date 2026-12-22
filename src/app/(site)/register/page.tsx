@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { passwordSchema } from "@/lib/password";
 import { PasswordRules } from "@/components/auth/password-rules";
@@ -35,6 +35,7 @@ type Values = z.infer<typeof schema>;
 
 export default function RegisterPage() {
   const router = useRouter();
+  useEffect(() => { document.title = "Create account | GreenBasket"; }, []);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -143,6 +144,7 @@ export default function RegisterPage() {
               {form.formState.errors.role && <p className="text-sm text-destructive">{form.formState.errors.role.message}</p>}
             </div>
             <Button type="submit" className="w-full" disabled={busy || googleLoading}>
+              {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
               {busy ? "Creating account..." : "Create account"}
             </Button>
           </form>
@@ -151,6 +153,7 @@ export default function RegisterPage() {
             <div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-2 text-muted-foreground">Or</span></div>
           </div>
           <Button type="button" variant="outline" className="w-full" onClick={handleGoogle} disabled={busy || googleLoading}>
+            {googleLoading ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
             {googleLoading ? "Connecting..." : "Continue with Google"}
           </Button>
           <p className="text-center text-sm text-muted-foreground">
