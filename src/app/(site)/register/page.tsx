@@ -9,6 +9,7 @@ import { z } from "zod";
 import { toast } from "sonner";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { roleHome, type Role } from "@/lib/roles";
 import { passwordSchema } from "@/lib/password";
 import { PasswordRules } from "@/components/auth/password-rules";
 import { Button } from "@/components/ui/button";
@@ -46,7 +47,7 @@ export default function RegisterPage() {
 
   const onSubmit = form.handleSubmit(async (values) => {
     setFormError(null);
-    const { error } = await authClient.signUp.email({
+    const { data, error } = await authClient.signUp.email({
       name: values.name,
       email: values.email,
       password: values.password,
@@ -59,9 +60,21 @@ export default function RegisterPage() {
       toast.error(message);
       return;
     }
-    await authClient.signOut();
-    toast.success("Account created. Please log in.");
-    router.push("/login");
+    if (!data?.token) {
+      const { error: signInError } = await authClient.signIn.email({
+        email: values.email,
+        password: values.password,
+      });
+      if (signInError) {
+        toast.success("Account created. Please log in.");
+        router.push("/login");
+        return;
+      }
+    }
+    const role = ((data?.user as { role?: Role } | undefined)?.role ?? values.role) as Role;
+    toast.success("Account created!");
+    router.replace(roleHome(role));
+    router.refresh();
   });
 
   const handleGoogle = async () => {
