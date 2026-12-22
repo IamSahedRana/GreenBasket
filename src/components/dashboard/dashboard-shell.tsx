@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
 import {
   BarChart3, CreditCard, LayoutDashboard, Leaf, LogOut, Package,
-  PlusCircle, ShoppingCart, Store, Tags, UserCircle, Users,
+  PlusCircle, ShoppingBag, ShoppingCart, Store, Tags, UserCircle, Users,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { roleHome, type Role } from "@/lib/roles";
@@ -65,7 +65,7 @@ export function DashboardShell({ role, user, children, items: itemsProp }: { rol
     <SidebarProvider>
       <Sidebar collapsible="icon">
         <SidebarHeader className="border-b border-sidebar-border p-4">
-          <Link href={home} className="flex items-center gap-2 font-semibold text-sidebar-foreground">
+          <Link href="/" className="flex items-center gap-2 font-semibold text-sidebar-foreground">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <Leaf className="size-4" />
             </span>
@@ -95,6 +95,20 @@ export function DashboardShell({ role, user, children, items: itemsProp }: { rol
           </SidebarGroup>
         </SidebarContent>
         <SidebarFooter className="border-t border-sidebar-border p-2">
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip="Continue shopping" render={<Link href="/shop" />}>
+                <ShoppingBag />
+                <span>Continue shopping</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip="Logout" onClick={onLogout}>
+                <LogOut />
+                <span>Logout</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
           <div className="truncate px-2 py-1 text-xs text-sidebar-foreground/70 group-data-[collapsible=icon]:hidden">
             {user.email}
           </div>
@@ -124,6 +138,11 @@ export function DashboardShell({ role, user, children, items: itemsProp }: { rol
                 <UserCircle className="size-4" />
                 <span>Profile</span>
               </DropdownMenuItem>
+              <DropdownMenuItem render={<Link href="/shop" />}>
+                <ShoppingBag className="size-4" />
+                <span>Continue shopping</span>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
               <DropdownMenuItem onClick={onLogout} variant="destructive">
                 <LogOut className="size-4" />
                 <span>Logout</span>
