@@ -55,11 +55,7 @@ export function AddToCartButton({ productId, stock, quantity = 1, className }: P
 
   const handleClick = () => {
     if (outOfStock || busy) return;
-    if (!user) {
-      router.push(`/login?redirect=${encodeURIComponent(pathname)}`);
-      return;
-    }
-    if (user.role === "manager" || user.role === "admin") {
+    if (user && (user.role === "manager" || user.role === "admin")) {
       toast.error("Only customers can shop");
       return;
     }

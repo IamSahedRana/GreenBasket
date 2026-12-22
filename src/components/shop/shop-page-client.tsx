@@ -108,12 +108,12 @@ export function ShopPageClient() {
               aria-label="Search products"
               className="sm:max-w-xs"
             />
-            <div className="flex items-center gap-3 sm:ml-auto">
+            <div className="flex flex-wrap items-center gap-3 sm:ml-auto">
               <p className="text-sm text-muted-foreground whitespace-nowrap">
                 {productsQuery.isPending ? "Loading..." : `${total} ${total === 1 ? "product" : "products"} found`}
               </p>
               <Select value={params.sort} onValueChange={(v) => setParams({ sort: v as ShopParams["sort"] })}>
-                <SelectTrigger className="w-[190px]" aria-label="Sort products">
+                <SelectTrigger className="w-full max-w-[190px]" aria-label="Sort products">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

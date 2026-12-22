@@ -91,7 +91,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
   const maxQty = Math.max(1, product.stock);
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-8 md:px-6">
+    <div className="mx-auto max-w-[1280px] px-4 py-8 pb-28 md:px-6 md:pb-8">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
         <Link href="/" className="hover:text-primary">Home</Link>
         <span>/</span>
@@ -114,7 +114,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             <Link href={`/shop?store=${encodeURIComponent(product.store.slug)}`} className="hover:text-primary">
               {product.store.name}
             </Link>
-            {" Â· "}
+            {" · "}
             <Link href={`/shop?category=${encodeURIComponent(product.category.slug)}`} className="hover:text-primary">
               {product.category.name}
             </Link>
@@ -193,6 +193,16 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
           </div>
         </section>
       )}
+
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 p-3 backdrop-blur md:hidden">
+        <div className="mx-auto flex max-w-[1280px] items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-medium text-foreground">{product.name}</p>
+            <p className="text-sm font-semibold text-primary">{formatUSD(product.effectivePrice)}</p>
+          </div>
+          <AddToCartButton productId={product._id} stock={product.stock} quantity={qty} className="w-auto min-w-36" />
+        </div>
+      </div>
     </div>
   );
 }

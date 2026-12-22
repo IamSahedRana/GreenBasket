@@ -101,6 +101,11 @@ export function Navbar() {
             <>
               <Link href={cartHref} className="relative inline-flex size-9 items-center justify-center rounded-md border text-muted-foreground hover:text-foreground" aria-label="Cart">
                 <ShoppingCart className="size-4" />
+                {itemCount > 0 ? (
+                  <span className="absolute -right-1 -top-1 flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-medium text-primary-foreground">
+                    {itemCount}
+                  </span>
+                ) : null}
               </Link>
               <div className="hidden items-center gap-2 md:flex">
                 <Button variant="outline" render={<Link href="/login" />}>Login</Button>
