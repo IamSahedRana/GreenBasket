@@ -12,9 +12,10 @@ type ImageUploadProps = {
   value: string;
   onChange: (url: string) => void;
   label?: string;
+  showUrlInput?: boolean;
 };
 
-export function ImageUpload({ value, onChange, label = "Image" }: ImageUploadProps) {
+export function ImageUpload({ value, onChange, label = "Image", showUrlInput = true }: ImageUploadProps) {
   const [uploading, setUploading] = useState(false);
   const [urlInput, setUrlInput] = useState("");
 
@@ -59,25 +60,27 @@ export function ImageUpload({ value, onChange, label = "Image" }: ImageUploadPro
         />
         {uploading ? <Loader2 className="size-4 animate-spin text-muted-foreground" /> : <Upload className="size-4 text-muted-foreground" />}
       </div>
-      <div className="flex gap-2">
-        <Input
-          value={urlInput}
-          placeholder="Or paste an image URL"
-          onChange={(event) => setUrlInput(event.target.value)}
-        />
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => {
-            if (urlInput.trim()) {
-              onChange(urlInput.trim());
-              setUrlInput("");
-            }
-          }}
-        >
-          Use URL
-        </Button>
-      </div>
+      {showUrlInput ? (
+        <div className="flex gap-2">
+          <Input
+            value={urlInput}
+            placeholder="Or paste an image URL"
+            onChange={(event) => setUrlInput(event.target.value)}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              if (urlInput.trim()) {
+                onChange(urlInput.trim());
+                setUrlInput("");
+              }
+            }}
+          >
+            Use URL
+          </Button>
+        </div>
+      ) : null}
       {value ? <p className="break-all text-xs text-muted-foreground">{value}</p> : null}
     </div>
   );

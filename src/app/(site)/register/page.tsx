@@ -12,6 +12,7 @@ import { authClient } from "@/lib/auth-client";
 import { roleHome, type Role } from "@/lib/roles";
 import { passwordSchema } from "@/lib/password";
 import { PasswordRules } from "@/components/auth/password-rules";
+import { ImageUpload } from "@/components/dashboard/image-upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -25,8 +26,8 @@ const schema = z.object({
     .string()
     .trim()
     .optional()
-    .refine((v) => !v || (v.startsWith("https://") && z.string().url().safeParse(v).success), {
-      message: "Enter a valid https URL",
+    .refine((v) => !v || z.string().url().safeParse(v).success, {
+      message: "Please upload a valid image.",
     }),
   password: passwordSchema,
   role: z.enum(["customer", "manager"]),
@@ -100,6 +101,32 @@ export default function RegisterPage() {
           <form onSubmit={onSubmit} className="space-y-4">
             {formError && <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{formError}</p>}
             <div className="space-y-2">
+              <Label>Account type</Label>
+              <Controller
+                control={form.control}
+                name="role"
+                render={({ field }) => (
+                  <RadioGroup value={field.value} onValueChange={field.onChange} className="grid gap-3">
+                    <label className="flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors hover:bg-muted/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                      <RadioGroupItem value="customer" className="mt-0.5" />
+                      <span className="space-y-0.5">
+                        <span className="block text-sm font-medium">Customer</span>
+                        <span className="block text-xs text-muted-foreground">Shop fresh groceries, manage your cart, and track orders.</span>
+                      </span>
+                    </label>
+                    <label className="flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors hover:bg-muted/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                      <RadioGroupItem value="manager" className="mt-0.5" />
+                      <span className="space-y-0.5">
+                        <span className="block text-sm font-medium">Store Manager</span>
+                        <span className="block text-xs text-muted-foreground">Set up your store, manage products, and handle customer orders.</span>
+                      </span>
+                    </label>
+                  </RadioGroup>
+                )}
+              />
+              {form.formState.errors.role && <p className="text-sm text-destructive">{form.formState.errors.role.message}</p>}
+            </div>
+            <div className="space-y-2">
               <Label htmlFor="name">Full name</Label>
               <Input id="name" autoComplete="name" {...form.register("name")} />
               {form.formState.errors.name && <p className="text-sm text-destructive">{form.formState.errors.name.message}</p>}
@@ -110,8 +137,12 @@ export default function RegisterPage() {
               {form.formState.errors.email && <p className="text-sm text-destructive">{form.formState.errors.email.message}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="photo">Photo URL (optional)</Label>
-              <Input id="photo" placeholder="https://..." {...form.register("photo")} />
+              <ImageUpload
+                label="Profile photo (optional)"
+                value={form.watch("photo") ?? ""}
+                onChange={(url) => form.setValue("photo", url, { shouldDirty: true, shouldValidate: true })}
+                showUrlInput={false}
+              />
               {form.formState.errors.photo && <p className="text-sm text-destructive">{form.formState.errors.photo.message}</p>}
             </div>
             <div className="space-y-2">
@@ -135,26 +166,6 @@ export default function RegisterPage() {
               </div>
               {form.formState.errors.password && <p className="text-sm text-destructive">{form.formState.errors.password.message}</p>}
               <PasswordRules password={password} />
-            </div>
-            <div className="space-y-2">
-              <Label>Account type</Label>
-              <Controller
-                control={form.control}
-                name="role"
-                render={({ field }) => (
-                  <RadioGroup value={field.value} onValueChange={field.onChange} className="gap-3">
-                    <label className="flex items-center gap-2 text-sm">
-                      <RadioGroupItem value="customer" />
-                      <span>Normal User</span>
-                    </label>
-                    <label className="flex items-center gap-2 text-sm">
-                      <RadioGroupItem value="manager" />
-                      <span>Store Manager</span>
-                    </label>
-                  </RadioGroup>
-                )}
-              />
-              {form.formState.errors.role && <p className="text-sm text-destructive">{form.formState.errors.role.message}</p>}
             </div>
             <Button type="submit" className="w-full" disabled={busy || googleLoading}>
               {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
