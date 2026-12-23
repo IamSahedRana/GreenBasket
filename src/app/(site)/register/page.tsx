@@ -14,6 +14,7 @@ import { passwordSchema } from "@/lib/password";
 import { PasswordRules } from "@/components/auth/password-rules";
 import { ImageUpload } from "@/components/dashboard/image-upload";
 import { GoogleIcon } from "@/components/auth/google-icon";
+import { GoogleRoleDialog } from "@/components/auth/google-role-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -36,10 +37,24 @@ const schema = z.object({
 
 type Values = z.infer<typeof schema>;
 
+function authErrorMessage(code: string | null) {
+  if (!code) return null;
+  if (code === "account_not_linked") return "This email is already registered. Please log in, then connect Google from your account.";
+  if (code === "google" || code === "oauth_callback_error") return "Google sign-in failed. Please try again.";
+  return "Sign-in failed. Please try again.";
+}
+
 export default function RegisterPage() {
   const router = useRouter();
   useEffect(() => { document.title = "Create account | GreenBasket"; }, []);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [googleOpen, setGoogleOpen] = useState(false);
+  const [oauthError, setOauthError] = useState<string | null>(null);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const codes = params.getAll("error");
+    setOauthError(authErrorMessage(codes.includes("account_not_linked") ? "account_not_linked" : codes[0] ?? null));
+  }, []);
   const [showPassword, setShowPassword] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const form = useForm<Values>({
@@ -79,15 +94,15 @@ export default function RegisterPage() {
     router.refresh();
   });
 
-  const handleGoogle = async () => {
-    const role = form.getValues("role");
+  const startGoogle = async (role: "customer" | "manager") => {
     setGoogleLoading(true);
+    form.setValue("role", role);
     localStorage.setItem("pending-oauth-role", role);
     const origin = window.location.origin;
     const { error } = await authClient.signIn.social({
       provider: "google",
       callbackURL: `${origin}/auth/complete?role=${encodeURIComponent(role)}`,
-      errorCallbackURL: `${origin}/register?error=google`,
+      errorCallbackURL: `${origin}/register`,
       newUserCallbackURL: `${origin}/auth/complete?role=${encodeURIComponent(role)}`,
     });
     if (error) {
@@ -108,7 +123,7 @@ export default function RegisterPage() {
         </CardHeader>
         <CardContent className="space-y-4">
           <form onSubmit={onSubmit} className="space-y-4">
-            {formError && <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{formError}</p>}
+            {(formError || oauthError) && <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{formError ?? oauthError}</p>}
             <div className="space-y-2">
               <Label>Account type</Label>
               <Controller
@@ -185,10 +200,11 @@ export default function RegisterPage() {
             <div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div>
             <div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-2 text-muted-foreground">Or</span></div>
           </div>
-          <Button type="button" variant="outline" className="w-full" onClick={handleGoogle} disabled={busy || googleLoading}>
+          <Button type="button" variant="outline" className="w-full" onClick={() => setGoogleOpen(true)} disabled={busy || googleLoading}>
             {googleLoading ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <GoogleIcon className="size-4" />}
             {googleLoading ? "Connecting..." : "Continue with Google"}
           </Button>
+          <GoogleRoleDialog open={googleOpen} onOpenChange={setGoogleOpen} onPick={(role) => void startGoogle(role)} loading={googleLoading} defaultRole={form.watch("role")} />
           <p className="text-center text-sm text-muted-foreground">
             Already have an account? <Link href="/login" className="text-primary hover:underline">Log in</Link>
           </p>

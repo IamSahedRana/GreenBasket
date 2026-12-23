@@ -48,7 +48,8 @@ function CompleteAuth() {
       const next = safeRedirect(searchParams.get("next"));
 
       let finalRole: Role = currentRole;
-      if (wanted && wanted !== "admin" && currentRole !== "admin" && wanted !== currentRole) {
+      // Only promote a default customer account to manager during first Google sign-up.
+      if (wanted === "manager" && currentRole === "customer") {
         try {
           const res = await api<{ role?: Role }>("/profile", {
             method: "PATCH",

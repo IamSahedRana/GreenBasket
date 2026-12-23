@@ -11,6 +11,7 @@ import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { roleHome, safeRedirect, type Role } from "@/lib/roles";
 import { GoogleIcon } from "@/components/auth/google-icon";
+import { GoogleRoleDialog } from "@/components/auth/google-role-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -23,14 +24,24 @@ const schema = z.object({
 
 type Values = z.infer<typeof schema>;
 
+function authErrorMessage(code: string | null) {
+  if (!code) return null;
+  if (code === "account_not_linked") return "This email is already registered with a different sign-in method. Log in with your password first, then use Google.";
+  if (code === "google" || code === "oauth_callback_error") return "Google sign-in failed. Please try again.";
+  return "Sign-in failed. Please try again.";
+}
+
 function LoginForm() {
   const router = useRouter();
   useEffect(() => { document.title = "Log in | GreenBasket"; }, []);
   const searchParams = useSearchParams();
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [googleOpen, setGoogleOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const redirect = safeRedirect(searchParams.get("redirect"));
+  const errorCodes = searchParams.getAll("error");
+  const oauthError = authErrorMessage(errorCodes.includes("account_not_linked") ? "account_not_linked" : errorCodes[0] ?? null);
 
   const form = useForm<Values>({
     resolver: zodResolver(schema),
@@ -55,15 +66,19 @@ function LoginForm() {
     router.refresh();
   });
 
-  const handleGoogle = async () => {
+  const startGoogle = async (role: "customer" | "manager") => {
     setGoogleLoading(true);
+    localStorage.setItem("pending-oauth-role", role);
     const origin = window.location.origin;
     const next = redirect ?? "";
-    const complete = `${origin}/auth/complete${next ? `?next=${encodeURIComponent(next)}` : ""}`;
+    const params = new URLSearchParams();
+    if (next) params.set("next", next);
+    params.set("role", role);
+    const complete = `${origin}/auth/complete?${params.toString()}`;
     const { error } = await authClient.signIn.social({
       provider: "google",
       callbackURL: complete,
-      errorCallbackURL: `${origin}/login?error=google`,
+      errorCallbackURL: `${origin}/login`,
       newUserCallbackURL: complete,
     });
     if (error) {
@@ -83,7 +98,7 @@ function LoginForm() {
         </CardHeader>
         <CardContent className="space-y-4">
           <form onSubmit={onSubmit} className="space-y-4">
-            {formError && <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{formError}</p>}
+            {(formError || oauthError) && <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{formError ?? oauthError}</p>}
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input id="email" type="email" autoComplete="email" {...form.register("email")} />
@@ -122,10 +137,11 @@ function LoginForm() {
             <div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div>
             <div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-2 text-muted-foreground">Or</span></div>
           </div>
-          <Button type="button" variant="outline" className="w-full" onClick={handleGoogle} disabled={busy || googleLoading}>
+          <Button type="button" variant="outline" className="w-full" onClick={() => setGoogleOpen(true)} disabled={busy || googleLoading}>
             {googleLoading ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <GoogleIcon className="size-4" />}
             {googleLoading ? "Connecting..." : "Continue with Google"}
           </Button>
+          <GoogleRoleDialog open={googleOpen} onOpenChange={setGoogleOpen} onPick={(role) => void startGoogle(role)} loading={googleLoading} />
           <p className="text-center text-sm text-muted-foreground">
             New here? <Link href="/register" className="text-primary hover:underline">Create an account</Link>
           </p>
