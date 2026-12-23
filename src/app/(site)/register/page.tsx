@@ -13,6 +13,7 @@ import { roleHome, type Role } from "@/lib/roles";
 import { passwordSchema } from "@/lib/password";
 import { PasswordRules } from "@/components/auth/password-rules";
 import { ImageUpload } from "@/components/dashboard/image-upload";
+import { GoogleIcon } from "@/components/auth/google-icon";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -79,8 +80,16 @@ export default function RegisterPage() {
   });
 
   const handleGoogle = async () => {
+    const role = form.getValues("role");
     setGoogleLoading(true);
-    const { error } = await authClient.signIn.social({ provider: "google", callbackURL: "/dashboard" });
+    localStorage.setItem("pending-oauth-role", role);
+    const origin = window.location.origin;
+    const { error } = await authClient.signIn.social({
+      provider: "google",
+      callbackURL: `${origin}/auth/complete?role=${encodeURIComponent(role)}`,
+      errorCallbackURL: `${origin}/register?error=google`,
+      newUserCallbackURL: `${origin}/auth/complete?role=${encodeURIComponent(role)}`,
+    });
     if (error) {
       toast.error(error.message ?? "Google sign-in failed.");
       setGoogleLoading(false);
@@ -177,7 +186,7 @@ export default function RegisterPage() {
             <div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-2 text-muted-foreground">Or</span></div>
           </div>
           <Button type="button" variant="outline" className="w-full" onClick={handleGoogle} disabled={busy || googleLoading}>
-            {googleLoading ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
+            {googleLoading ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <GoogleIcon className="size-4" />}
             {googleLoading ? "Connecting..." : "Continue with Google"}
           </Button>
           <p className="text-center text-sm text-muted-foreground">

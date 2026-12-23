@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { roleHome, safeRedirect, type Role } from "@/lib/roles";
+import { GoogleIcon } from "@/components/auth/google-icon";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -56,9 +57,14 @@ function LoginForm() {
 
   const handleGoogle = async () => {
     setGoogleLoading(true);
+    const origin = window.location.origin;
+    const next = redirect ?? "";
+    const complete = `${origin}/auth/complete${next ? `?next=${encodeURIComponent(next)}` : ""}`;
     const { error } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: redirect ?? "/dashboard",
+      callbackURL: complete,
+      errorCallbackURL: `${origin}/login?error=google`,
+      newUserCallbackURL: complete,
     });
     if (error) {
       toast.error(error.message ?? "Google sign-in failed.");
@@ -117,7 +123,7 @@ function LoginForm() {
             <div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-2 text-muted-foreground">Or</span></div>
           </div>
           <Button type="button" variant="outline" className="w-full" onClick={handleGoogle} disabled={busy || googleLoading}>
-            {googleLoading ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
+            {googleLoading ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <GoogleIcon className="size-4" />}
             {googleLoading ? "Connecting..." : "Continue with Google"}
           </Button>
           <p className="text-center text-sm text-muted-foreground">
