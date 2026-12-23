@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { LayoutDashboard, Leaf, LogOut, Menu, Search, ShoppingCart, UserCircle } from "lucide-react";
+import { LayoutDashboard, Leaf, LogOut, Menu, Package, Search, ShoppingBag, ShoppingCart, UserCircle } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { useCurrentUser } from "@/hooks/use-current-user";
 import { useCart } from "@/hooks/use-cart";
@@ -11,7 +11,7 @@ import { roleHome, type Role } from "@/lib/roles";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem,
+  DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem,
   DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
@@ -85,13 +85,22 @@ export function Navbar() {
                   </Avatar>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56">
-                  <DropdownMenuLabel>
-                    <p className="truncate text-sm font-medium">{user.name ?? "User"}</p>
-                    <p className="truncate text-xs font-normal text-muted-foreground">{user.email}</p>
-                  </DropdownMenuLabel>
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel>
+                      <p className="truncate text-sm font-medium">{user.name ?? "User"}</p>
+                      <p className="truncate text-xs font-normal text-muted-foreground">{user.email}</p>
+                    </DropdownMenuLabel>
+                  </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem render={<Link href={home} />}><LayoutDashboard className="size-4" /><span>Dashboard</span></DropdownMenuItem>
+                  {role === "customer" ? (
+                    <>
+                      <DropdownMenuItem render={<Link href="/dashboard/cart" />}><ShoppingCart className="size-4" /><span>Cart</span></DropdownMenuItem>
+                      <DropdownMenuItem render={<Link href="/dashboard/orders" />}><Package className="size-4" /><span>My Orders</span></DropdownMenuItem>
+                    </>
+                  ) : null}
                   <DropdownMenuItem render={<Link href={`${home}/profile`} />}><UserCircle className="size-4" /><span>Profile</span></DropdownMenuItem>
+                  <DropdownMenuItem render={<Link href="/shop" />}><ShoppingBag className="size-4" /><span>Continue shopping</span></DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={onLogout} variant="destructive"><LogOut className="size-4" /><span>Logout</span></DropdownMenuItem>
                 </DropdownMenuContent>
@@ -108,8 +117,8 @@ export function Navbar() {
                 ) : null}
               </Link>
               <div className="hidden items-center gap-2 md:flex">
-                <Button variant="outline" render={<Link href="/login" />}>Login</Button>
-                <Button render={<Link href="/register" />}>Register</Button>
+                <Button nativeButton={false} variant="outline" render={<Link href="/login" />}>Login</Button>
+                <Button nativeButton={false} render={<Link href="/register" />}>Register</Button>
               </div>
             </>
           )}
