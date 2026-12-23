@@ -63,7 +63,7 @@ export function HeroSlider({ images }: Props) {
                     </h1>
                     <p className="mt-4 max-w-lg text-base leading-7 text-muted-foreground">{slide.text}</p>
                     <div className="mt-6">
-                      <Button size="lg" render={<Link href="/shop" />}>Shop now</Button>
+                      <Button nativeButton={false} size="lg" render={<Link href="/shop" />}>Shop now</Button>
                     </div>
                   </motion.div>
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-muted">

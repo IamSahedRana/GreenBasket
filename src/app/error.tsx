@@ -22,7 +22,7 @@ export default function ErrorPage({
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Button onClick={() => reset()}>Try again</Button>
-          <Button variant="outline" render={<Link href="/" />}>Go home</Button>
+          <Button nativeButton={false} variant="outline" render={<Link href="/" />}>Go home</Button>
         </div>
       </div>
     </main>

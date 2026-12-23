@@ -34,7 +34,7 @@ export function OffersSection({ products }: { products: Product[] }) {
                   )}
                 </div>
                 <div className="mt-4">
-                  <Button render={<Link href={`/products/${p._id}`} />}>Shop now</Button>
+                  <Button nativeButton={false} render={<Link href={`/products/${p._id}`} />}>Shop now</Button>
                 </div>
               </div>
             </Card>

@@ -89,7 +89,7 @@ export default function CustomerOverviewPage() {
       </div>
 
       {stats.counts.total === 0 ? (
-        <EmptyState title="No orders yet" hint="Your order stats will appear here after your first purchase." action={<Button render={<Link href="/shop" />}>Shop now</Button>} />
+        <EmptyState title="No orders yet" hint="Your order stats will appear here after your first purchase." action={<Button nativeButton={false} render={<Link href="/shop" />}>Shop now</Button>} />
       ) : (
         <>
           <div className="grid gap-4 xl:grid-cols-2">
@@ -122,7 +122,7 @@ export default function CustomerOverviewPage() {
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-base font-semibold text-foreground">Recent orders</h2>
-              <Button variant="outline" size="sm" render={<Link href="/dashboard/orders" />}>View all</Button>
+              <Button nativeButton={false} variant="outline" size="sm" render={<Link href="/dashboard/orders" />}>View all</Button>
             </div>
             <div className="overflow-x-auto rounded-xl border bg-card">
               <Table>
@@ -137,7 +137,7 @@ export default function CustomerOverviewPage() {
                       <TableCell>{new Date(o.createdAt).toLocaleDateString()}</TableCell>
                       <TableCell>{formatUSD(o.total)}</TableCell>
                       <TableCell>{statusBadge(o.orderStatus)}</TableCell>
-                      <TableCell className="text-right"><Button variant="ghost" size="sm" render={<Link href={`/dashboard/orders/${o._id}`} />}>View</Button></TableCell>
+                      <TableCell className="text-right"><Button nativeButton={false} variant="ghost" size="sm" render={<Link href={`/dashboard/orders/${o._id}`} />}>View</Button></TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

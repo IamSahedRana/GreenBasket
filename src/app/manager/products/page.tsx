@@ -59,7 +59,7 @@ export default function ManagerProductsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="My Store" description="Manage products in your store." action={<Button render={<Link href="/manager/products/new" />}><Plus className="size-4" />Add product</Button>} />
+      <PageHeader title="My Store" description="Manage products in your store." action={<Button nativeButton={false} render={<Link href="/manager/products/new" />}><Plus className="size-4" />Add product</Button>} />
       {store ? (
         <div className="flex items-center gap-4 rounded-xl border bg-card p-4">
           {store.logo ? <Image src={store.logo} alt={store.name} width={56} height={56} className="size-14 rounded-lg object-cover border" /> : <div className="size-14 rounded-lg bg-muted" />}
@@ -100,7 +100,7 @@ export default function ManagerProductsPage() {
         ) : error ? (
           <EmptyState title="Could not load products" hint="Check your connection and try again." action={<Button variant="outline" onClick={() => void refetch()}>Try again</Button>} />
         ) : products.length === 0 ? (
-          <EmptyState title="No products found" hint="Add your first product to start selling." action={<Button render={<Link href="/manager/products/new" />}>Add product</Button>} />
+          <EmptyState title="No products found" hint="Add your first product to start selling." action={<Button nativeButton={false} render={<Link href="/manager/products/new" />}>Add product</Button>} />
         ) : (
           <Table>
             <TableHeader><TableRow>
@@ -119,7 +119,7 @@ export default function ManagerProductsPage() {
                   <TableCell><StockBadge stock={p.stock} /></TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-1">
-                      <Button variant="ghost" size="sm" render={<Link href={`/manager/products/${p._id}/edit`} />}><Pencil className="size-4" />Edit</Button>
+                      <Button nativeButton={false} variant="ghost" size="sm" render={<Link href={`/manager/products/${p._id}/edit`} />}><Pencil className="size-4" />Edit</Button>
                       <ConfirmDialog title="Delete product?" description={`"${p.name}" will be removed from your store.`} confirmLabel="Delete" onConfirm={async () => { await del.mutateAsync(p._id); }}>
                         <Trash2 className="size-4" />Delete
                       </ConfirmDialog>

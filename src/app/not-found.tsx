@@ -18,8 +18,8 @@ export default function NotFound() {
           The page you are looking for does not exist or may have been moved.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <Button render={<Link href="/" />}>Go home</Button>
-          <Button variant="outline" render={<Link href="/shop" />}>Browse shop</Button>
+          <Button nativeButton={false} render={<Link href="/" />}>Go home</Button>
+          <Button nativeButton={false} variant="outline" render={<Link href="/shop" />}>Browse shop</Button>
         </div>
       </div>
     </main>

@@ -14,7 +14,7 @@ export function FeaturedSection({ products }: { products: Product[] }) {
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Fresh picks for you</h2>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">Popular groceries from local stores, ready to add to your basket.</p>
         </div>
-        <Button variant="outline" render={<Link href="/shop" />}>
+        <Button nativeButton={false} variant="outline" render={<Link href="/shop" />}>
           View all
           <ArrowRight data-icon="inline-end" />
         </Button>
